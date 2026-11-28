@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PROJECTS, type Project } from "@/lib/projects";
 import HelixThread from "./HelixThread";
 import ScrollCards from "./ScrollCards";
@@ -70,31 +71,56 @@ export default function WorkSection() {
 }
 
 function ProjectCard({ project: p, index }: { project: Project; index: number }) {
-  const Tag = p.href ? "a" : "article";
   return (
-    <Tag {...(p.href ? { href: p.href } : {})} data-sound className="project-card group block rounded-[14px] bg-[#161616] p-3 text-white md:p-[1vw]">
+    <Link href={`/projects/${p.slug}`} data-sound className="project-card group block rounded-[14px] bg-[#161616] p-3 text-white md:p-[1vw]">
       <div className="project-media relative aspect-[16/10] overflow-hidden rounded-[10px]">
         {p.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.image} alt="" className="h-full w-full object-cover" />
+          <img src={p.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
         ) : (
           <div className="project-art h-full w-full" style={{ "--h": p.hue } as React.CSSProperties}>
             <span className="type-wide absolute bottom-[6%] left-[5%] text-[clamp(3rem,7vw,7rem)] leading-none text-white/90">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="absolute right-[4%] top-[5%] font-mono text-[10px] uppercase tracking-[0.12em] text-white/60">Placeholder image</span>
           </div>
+        )}
+        {p.status && (
+          <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-black/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white/85 backdrop-blur md:text-[11px]">
+            <i aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+            {p.status}
+          </span>
         )}
       </div>
       <div className="project-text">
-      <div className="flex flex-col gap-1 px-1 pb-1 pt-4 md:flex-row md:items-baseline md:justify-between md:gap-6">
-        <h3 className="type-heavy text-[clamp(1.4rem,2.2vw,2rem)] leading-none">{p.name}</h3>
-        <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-white/55 md:text-[12px]">
-          {[p.type, p.year].filter(Boolean).join(" · ")}
-        </p>
+        <div className="flex flex-col gap-1 px-1 pb-1 pt-4 md:flex-row md:items-baseline md:justify-between md:gap-6">
+          <h3 className="type-heavy text-[clamp(1.4rem,2.2vw,2rem)] leading-none">{p.name}</h3>
+          <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-white/55 md:text-[12px]">
+            {[p.type, p.year].filter(Boolean).join(" · ")}
+          </p>
+        </div>
+        <p className="px-1 pb-1 pt-2 text-[14px] leading-snug text-white/65">{p.description}</p>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-1 pb-1 pt-4">
+          <dl className="flex flex-wrap gap-x-6 gap-y-2">
+            {p.metrics.map((m) => (
+              <div key={m.label} className="flex items-baseline gap-2">
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="type-heavy text-[clamp(1.2rem,1.6vw,1.6rem)] leading-none text-accent">{m.value}</dd>
+                <span aria-hidden className="font-mono text-[10px] uppercase tracking-[0.1em] text-white/50 md:text-[11px]">{m.label}</span>
+              </div>
+            ))}
+          </dl>
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/80 transition-colors group-hover:text-accent md:text-[12px]">
+            Case study <span aria-hidden>→</span>
+          </span>
+        </div>
+        <ul className="flex flex-wrap gap-1.5 px-1 pb-1 pt-3" aria-label="Tech used">
+          {p.stack.map((t) => (
+            <li key={t} className="rounded-full border border-white/12 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-white/55 md:text-[11px]">
+              {t}
+            </li>
+          ))}
+        </ul>
       </div>
-      <p className="px-1 pb-1 pt-2 text-[14px] leading-snug text-white/65">{p.description}</p>
-      </div>
-    </Tag>
+    </Link>
   );
 }

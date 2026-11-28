@@ -11,6 +11,7 @@ import { navTargets, smoothScrollTo } from "@/lib/gsap";
 const LINKS = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Resume", href: "/resume.pdf" },
   { label: "Blog", href: "/blog" },
 ];

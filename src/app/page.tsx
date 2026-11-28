@@ -9,6 +9,9 @@ import WorkSection from "@/components/work/WorkSection";
 import AboutSection from "@/components/AboutSection";
 import PhotoAccordionMarquee from "@/components/PhotoAccordionMarquee";
 import GalleryThread from "@/components/GalleryThread";
+import StackSection from "@/components/StackSection";
+import ExperienceSection from "@/components/ExperienceSection";
+import WritingSection from "@/components/WritingSection";
 
 // gallery strip after About me — generated thread studies for now; swap in your own photos in /public/gallery
 const GALLERY = ["Flow", "Orbit", "Signal", "Tide", "Drift", "Pulse", "Field", "Weave"].map((name, i) => ({
@@ -46,6 +49,10 @@ export default function Home() {
           <PhotoAccordionMarquee images={GALLERY} />
         </div>
       </section>
+      {/* what I use, where I've worked, what I've written (hidden with no posts) */}
+      <StackSection />
+      <ExperienceSection />
+      <WritingSection />
       <ContactSection />
     </main>
   );

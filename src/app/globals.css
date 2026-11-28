@@ -586,3 +586,35 @@ body {
 .prose-blog hr { border: 0; border-top: 1px solid rgb(255 255 255 / 0.12); margin: 2.5em 0; }
 .prose-blog table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
 .prose-blog th, .prose-blog td { border-bottom: 1px solid rgb(255 255 255 / 0.12); padding: 0.5em; text-align: left; }
+
+/* ---------- reveal on scroll (Reveal.tsx) ---------- */
+.reveal {
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.reveal-wait {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* ---------- open-to-work dot ---------- */
+.status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #34d399;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: status-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes status-ping {
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-dot::after { animation: none; }
+}
