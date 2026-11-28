@@ -88,10 +88,6 @@ export default function ExperienceSection() {
         <a href="/resume.pdf" target="_blank" rel="noreferrer" className="border-b-2 border-[#1a0f0a] pb-1 hover:border-accent hover:text-accent">
           Full resume (PDF) ↗
         </a>
-        <span className="inline-flex items-center gap-3 text-[#1a0f0a]/70">
-          <i aria-hidden className="status-dot" />
-          Open to full-time data &amp; software engineering roles
-        </span>
       </p>
     </section>
   );
