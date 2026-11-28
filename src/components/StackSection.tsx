@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import { StackThread } from "./SectionThreads";
 
 /**
  * STACK — the tools I actually use, grouped by what they're for.
@@ -17,8 +18,11 @@ const LEARNING = ["Docker", "Kafka", "OpenShift", "RAG with LLMs"];
 export default function StackSection() {
   return (
     <section id="stack" className="relative border-t border-white/10 px-5 py-20 md:px-[3vw] md:py-[7vw]">
+      {/* the thread: into the gutter, under the grid, a loop round "Currently learning" */}
+      <StackThread />
       <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent md:text-[12px]">( Stack )</p>
       <div className="mt-6 grid grid-cols-1 gap-8 md:mt-[3vw] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] md:gap-[4vw]">
+        <div data-st="head">
         <Reveal>
           <h2 className="type-heavy text-[clamp(2.2rem,5vw,4.6rem)] uppercase leading-[0.92]">
             The tools
@@ -28,8 +32,9 @@ export default function StackSection() {
             From raw files to dashboards and APIs — the stack behind the projects above.
           </p>
         </Reveal>
+        </div>
 
-        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-[18px] border border-white/10 bg-white/10 sm:grid-cols-2">
+        <ul data-st="grid" className="grid grid-cols-1 gap-px overflow-hidden rounded-[18px] border border-white/10 bg-white/10 sm:grid-cols-2">
           {GROUPS.map((g, i) => (
             <Reveal as="li" key={g.title} className="flex flex-col bg-black p-6 md:p-[1.8vw]">
               <div className="flex items-baseline justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] md:text-[12px]">
@@ -46,7 +51,7 @@ export default function StackSection() {
               </ul>
             </Reveal>
           ))}
-          <Reveal as="li" className="flex flex-col bg-[#120a0c] p-6 md:p-[1.8vw]">
+          <Reveal as="li" data-st="learning" className="flex flex-col bg-[#120a0c] p-6 md:p-[1.8vw]">
             <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-accent md:text-[12px]">
               <i aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
               Currently learning

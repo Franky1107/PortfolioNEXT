@@ -7,7 +7,12 @@ import { useEffect, useRef } from "react";
  * Content is visible by default (no JS, crawlers, reduced motion) — the
  * hidden start state is only applied once this has mounted.
  */
-export default function Reveal({ children, className = "", as: Tag = "div" }: { children: React.ReactNode; className?: string; as?: "div" | "li" | "ol" | "ul" }) {
+export default function Reveal({
+  children,
+  className = "",
+  as: Tag = "div",
+  ...rest
+}: { children: React.ReactNode; className?: string; as?: "div" | "li" | "ol" | "ul" } & Record<`data-${string}`, string>) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -28,7 +33,7 @@ export default function Reveal({ children, className = "", as: Tag = "div" }: { 
   }, []);
 
   return (
-    <Tag ref={ref as React.Ref<never>} className={`reveal ${className}`}>
+    <Tag ref={ref as React.Ref<never>} className={`reveal ${className}`} {...rest}>
       {children}
     </Tag>
   );

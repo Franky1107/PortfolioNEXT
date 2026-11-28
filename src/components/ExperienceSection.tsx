@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import { ExperienceThread } from "./SectionThreads";
 
 /** EXPERIENCE — internships and education, newest first (from the resume). */
 type Entry = { when: string; role: string; org: string; place: string; status: "OK" | "IN PROGRESS"; points: string[] };
@@ -41,6 +42,8 @@ const ENTRIES: Entry[] = [
 export default function ExperienceSection() {
   return (
     <section id="experience" className="relative border-t border-white/10 bg-beige px-5 py-20 text-[#1a0f0a] md:px-[3vw] md:py-[7vw]">
+      {/* the thread is the timeline's spine; a node lights up at each entry */}
+      <ExperienceThread />
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent md:text-[12px]">( Experience )</p>
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1a0f0a]/50 md:text-[12px]">tail -f ~/career.log</p>
@@ -54,12 +57,13 @@ export default function ExperienceSection() {
         </h2>
       </Reveal>
 
-      <ol className="mt-12 border-t border-[#1a0f0a]/15 md:mt-[5vw]">
+      <ol data-ex="list" className="mt-12 border-t border-[#1a0f0a]/15 md:mt-[5vw]">
         {ENTRIES.map((e) => (
           <Reveal
             as="li"
+            data-ex="item"
             key={e.role + e.org}
-            className="grid grid-cols-1 gap-3 border-b border-[#1a0f0a]/15 py-8 md:grid-cols-[minmax(0,0.55fr)_minmax(0,1.3fr)_auto] md:gap-[3vw] md:py-[2.4vw]"
+            className="grid grid-cols-1 gap-3 border-b border-[#1a0f0a]/15 py-8 md:grid-cols-[minmax(0,0.55fr)_minmax(0,1.3fr)_9.5rem] md:gap-[3vw] md:py-[2.4vw]"
           >
             <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-[#1a0f0a]/60 md:pt-2">{e.when}</p>
             <div>
@@ -73,14 +77,14 @@ export default function ExperienceSection() {
                 ))}
               </ul>
             </div>
-            <p className={`self-start font-mono text-[12px] uppercase tracking-[0.1em] md:pt-2 ${e.status === "OK" ? "text-[#1a0f0a]/50" : "text-accent"}`}>
+            <p className={`self-start font-mono text-[12px] uppercase tracking-[0.1em] md:pt-2 md:text-right ${e.status === "OK" ? "text-[#1a0f0a]/50" : "text-accent"}`}>
               [{e.status}]
             </p>
           </Reveal>
         ))}
       </ol>
 
-      <p className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[12px] uppercase tracking-[0.12em]">
+      <p data-ex="row" className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[12px] uppercase tracking-[0.12em]">
         <a href="/resume.pdf" target="_blank" rel="noreferrer" className="border-b-2 border-[#1a0f0a] pb-1 hover:border-accent hover:text-accent">
           Full resume (PDF) ↗
         </a>
