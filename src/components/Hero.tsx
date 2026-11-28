@@ -46,14 +46,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* who I'm looking to work with — absolutely placed so it never moves the thread's anchors */}
-      <a
-        href="#experience"
-        className="mt-8 inline-flex items-center gap-3 self-start rounded-full border border-white/15 bg-black/40 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/80 backdrop-blur transition-colors hover:border-accent hover:text-white md:absolute md:bottom-[3vw] md:left-[3vw] md:mt-0 md:text-[12px]"
-      >
-        <i aria-hidden className="status-dot" />
-        Open to <span className="hidden sm:inline">data &amp; software engineering</span> roles
-      </a>
     </section>
   );
 }
