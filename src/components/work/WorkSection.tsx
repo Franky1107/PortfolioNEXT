@@ -2,7 +2,6 @@ import Link from "next/link";
 import { PROJECTS, type Project } from "@/lib/projects";
 import HelixThread from "./HelixThread";
 import ScrollCards from "./ScrollCards";
-import SoundText from "./SoundText";
 import TentacleClock from "./TentacleClock";
 
 /**
@@ -45,7 +44,6 @@ export default function WorkSection() {
                   Contact ↗
                 </a>
               </nav>
-              <SoundText />
             </div>
           </div>
         </aside>
@@ -72,7 +70,7 @@ export default function WorkSection() {
 
 function ProjectCard({ project: p, index }: { project: Project; index: number }) {
   return (
-    <Link href={`/projects/${p.slug}`} data-sound className="project-card group block rounded-[14px] bg-[#161616] p-3 text-white md:p-[1vw]">
+    <Link href={`/projects/${p.slug}`} className="project-card group block rounded-[14px] bg-[#161616] p-3 text-white md:p-[1vw]">
       <div className="project-media relative aspect-[16/10] overflow-hidden rounded-[10px]">
         {p.image ? (
           // eslint-disable-next-line @next/next/no-img-element

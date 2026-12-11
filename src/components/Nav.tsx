@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import SoundToggle from "./SoundToggle";
 import MenuIsland from "./MenuIsland";
-import { initSound } from "@/lib/sound";
 import { navTargets, smoothScrollTo } from "@/lib/gsap";
 
 // Edit the links here. "#name" scrolls to the section with id="name";
@@ -14,6 +12,7 @@ const LINKS = [
   { label: "Experience", href: "#experience" },
   { label: "Resume", href: "/resume.pdf" },
   { label: "Blog", href: "/blog" },
+  { label: "Admin", href: "/admin" },
 ];
 
 const newTab = (href: string) => (/\.pdf$|^https?:/.test(href) ? { target: "_blank", rel: "noreferrer" } : {});
@@ -32,9 +31,6 @@ const Arrow = ({ className = "" }: { className?: string }) => (
  */
 export default function Nav() {
   const [open, setOpen] = useState(false);
-
-  // ambient sound: restore the visitor's choice + hover/click sounds
-  useEffect(() => initSound(), []);
 
   // in-page links ("#about", …) glide slowly instead of the browser's quick jump
   useEffect(() => {
@@ -65,8 +61,7 @@ export default function Nav() {
           SM
         </a>
 
-        {/* Desktop: the centre menu pill with the play button (becomes the
-            "now playing" island when music starts) */}
+        {/* Desktop: the centre menu pill */}
         <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
           <MenuIsland links={LINKS} />
         </nav>
@@ -80,11 +75,6 @@ export default function Nav() {
             Let’s Connect
             <Arrow className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
-
-          {/* Mobile: sound toggle (icon only) */}
-          <div className="md:hidden">
-            <SoundToggle />
-          </div>
 
           {/* Mobile menu button */}
           <button

@@ -27,7 +27,6 @@ The site is a Next.js app with almost no third-party UI code: the animations are
 | Fonts | Archivo (wide, heavy), Inter, JetBrains Mono via Fontsource | Big headings, body text, small labels |
 | Animation | GSAP 3.15: ScrollTrigger, SplitText, ScrambleText, ScrollTo + @gsap/react | Scroll-scrubbed timelines, pinning, text effects, smooth menu scrolling |
 | Drawing | SVG paths (the thread) and HTML canvas (clock, hero figure) | All custom visuals |
-| Sound | Web Audio API | Optional looping ambient music + hover/click blips |
 | Email | Resend API (plain fetch, no package) | Contact form delivery |
 | Database | Neon Postgres via Vercel (@neondatabase/serverless) | Blog posts |
 | Markdown | marked | Rendering blog posts |
@@ -39,7 +38,7 @@ Colours: black background, pink-red accent #f43f5e, beige #efe9dd for the light 
 **How the code is organised**
 
 - `src/app/page.tsx` — the homepage, which stacks the sections in order.
-- `src/components/` — one component per section (Hero, FunnelSection, WorkSection, AboutSection, PhotoAccordionMarquee, ContactSection) plus Nav, Loader, sound controls.
+- `src/components/` — one component per section (Hero, FunnelSection, WorkSection, AboutSection, PhotoAccordionMarquee, ContactSection) plus Nav and Loader.
 - `src/lib/thread/` — the thread engine: path geometry, routes for each section, shared settings.
 - `src/app/api/contact/` — the contact-form server route.
 - `src/app/blog/`, `src/app/admin/`, `src/lib/blog/` — the blog, its admin and its database and login code.
@@ -52,7 +51,6 @@ The homepage is a loading screen plus six sections, in this order, with a separa
 1. **Loading screen** — greetings in several languages (Hello, Bonjour, Hola…) fade through, then the screen lifts and the thread starts drawing. A refresh always starts at the top, with no `#section` left in the address.
 2. **Hero ("I am Sourav Mallick")** — the name stretched to fill its column, the glowing tagline "and I am not perfect", and the thread weaving through and behind the letters, ending in a ring.
    - Right side: a canvas head-and-shoulders figure made of about 560 fine threads; it sits as a tangled ball and forms the figure on hover (on phones: when scrolled into view, or by tap).
-   - "Click to enable sound" cursor: only over this section; a click here starts the ambient music.
 3. **Approach (beige)** — "From complex ideas to simple experiences". The section sticks for 2.7 screens while the thread tangles (raw data), flows through a funnel (pipeline) and splits into three outputs (Projects, Workflows, Visualizations).
 4. **Projects** — a split screen: on the left a sticky cream card with the live **tentacle clock** (India time, a tentacle grows to each second's label every second); on the right the project cards slide in, moving at about half the scroll speed so the section lasts longer. A perfectly even pink helix coils down the gap between them.
    - Projects shown: Order Lifecycle Integrity System, AI Summarizer Pro, Video Conferencing App (from the resume), plus two marked sample projects. Images are drawn mock screenshots.
@@ -62,7 +60,7 @@ The homepage is a loading screen plus six sections, in this order, with a separa
 
 **Around the page**
 
-- **Header** — "SM" logo, a menu pill (About, Projects, Resume, Blog) that turns into a music "dynamic island" with a waveform when sound plays, and a "Let's Connect" button. Fully transparent while scrolling. Menu links glide slowly (1.2–2.8 s); About lands at the end of its animation; Resume opens the PDF in a new tab.
+- **Header** — "SM" logo, a menu pill (About, Projects, Experience, Resume, Blog, Admin), and a "Let's Connect" button. Fully transparent while scrolling. Menu links glide slowly (1.2–2.8 s); About lands at the end of its animation; Resume opens the PDF in a new tab.
 - **Favicon** — Sourav's circular portrait.
 - **Blog** — a quiet reading page at /blog with posts grouped by year, and post pages with reading time; written in a private editor at /admin (see Backend).
 
@@ -123,11 +121,9 @@ Most problems came from three places: keeping one continuous thread across very 
 | Layout | "Got something" hidden under the header; headline wrapping | Headline sized to the screen, "in your mind?" kept on one line |
 | Phones | Hover doesn't exist on touch screens | Tap to toggle, form-on-scroll for the hero figure, taps lifted above overlapping text |
 | Colours | The clock card and beige turned brown on an iPhone | Brave's Night Mode (Dark Reader) repainted the page; added a darkreader-lock tag and a light-only colour scheme |
-| Sound | Browsers block audio until the visitor interacts | Music starts on the first click or tap; the prompt shows only in the hero |
 | Hosting | Netlify couldn't be set up from the workspace (rate limit, blocked network) | Sourav linked the repo; Netlify builds were later switched off with one config line |
 | Next.js 16 | New caching rules: reading the time or cookies during prerender, page type helpers | `connection()` before reading the clock, Suspense around per-request parts, types generated by the build |
 | Blog login | "Login isn't set up yet" after adding secrets | The session secret was under 32 characters; the error now names the exact setting |
-| Process | The wanted soundtrack ("I Ain't Worried") is a commercial song and can't be bundled | A generated placeholder ambient loop; swap in a licensed track later |
 
 ## Deployment and settings
 
@@ -159,4 +155,4 @@ The site is complete and live; these are the placeholders and loose ends still t
 - [ ] Lengthen `SESSION_SECRET` to 32+ characters, redeploy, and write the first blog post at /admin
 - [ ] Send a test message through the contact form to confirm Resend delivers it
 - [ ] Point or remove the Workflows and Visualizations items in the Approach section (their sections were replaced)
-- [ ] Optional: a licensed soundtrack, a rate limit on /admin/login, and a logo that turns dark over beige sections
+- [ ] Optional: a rate limit on /admin/login, and a logo that turns dark over beige sections

@@ -312,7 +312,6 @@ export default function ContactSection() {
         <button
           type="button"
           onClick={() => api.current?.open()}
-          data-sound
           className="type-heavy group mt-12 inline-flex items-center gap-3 self-start border-b-2 border-white pb-2 text-[clamp(1.6rem,2.6vw,2.6rem)] uppercase leading-none transition-colors hover:border-accent hover:text-accent md:mt-[6svh]"
         >
           Let’s talk.
