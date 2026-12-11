@@ -52,7 +52,7 @@ async function Dashboard() {
     <div className="grid gap-5 lg:grid-cols-2">
       {/* spending */}
       <section className={`${card} p-6 lg:col-span-2`}>
-        <CardHead title="Spending" href="/expenses" link="Open tracker" />
+        <CardHead title="Spending" href="/admin/expenses" link="Open tracker" />
         {!s ? (
           <Notice>{why(exp)}</Notice>
         ) : (
@@ -81,7 +81,7 @@ async function Dashboard() {
 
       {/* latest expenses */}
       <section className={`${card} p-6`}>
-        <CardHead title="Latest expenses" href="/expenses#transactions" link="All" />
+        <CardHead title="Latest expenses" href="/admin/expenses#transactions" link="All" />
         {!s ? (
           <Notice>{why(exp)}</Notice>
         ) : exp.status === "fulfilled" && exp.value.length === 0 ? (

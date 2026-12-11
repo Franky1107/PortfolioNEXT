@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { logout } from "@/app/admin/actions";
 import type { Expense } from "@/lib/expenses/fetch";
 import { monthOf, shiftMonth, summarize } from "@/lib/expenses/summary";
 import { DailyBars, Donut, inr, TrendLine, type Slice } from "./charts";
@@ -54,33 +52,8 @@ export default function Dashboard() {
   if (others > 0) slices.push({ label: "Others", value: Math.round(others * 100) / 100, color: COLORS[9] });
 
   return (
-    <div className="md:flex">
-      {/* sidebar (a top bar on phones) */}
-      <aside className="flex flex-col items-center gap-5 border-b border-slate-200 bg-white px-6 py-6 md:w-60 md:shrink-0 md:border-b-0 md:border-r">
-        <div className="flex items-center gap-2 self-start">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#2196f3] text-[13px] font-bold text-[#2196f3]">₹</span>
-          <span className="text-[14px] font-bold uppercase tracking-wide text-[#2196f3]">Expense Tracker</span>
-        </div>
-        <div className="mt-4 hidden h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-[#4a8fe7] to-[#7c4ddb] text-[26px] font-semibold text-white md:flex">SM</div>
-        <p className="hidden text-[15px] font-medium text-slate-800 md:block">Sourav Mallick</p>
-        <p className="hidden rounded border border-slate-200 px-3 py-1 text-[13px] text-slate-700 md:block">
-          {s ? `${inr(s.total)} this month` : "…"}
-        </p>
-        <Link href="/admin" className="self-start text-[13px] text-slate-500 hover:text-[#2196f3]">← Admin portal</Link>
-        <nav className="flex w-full gap-2 md:mt-6 md:flex-col md:gap-3">
-          <a href="#top" className="flex-1 rounded-full bg-gradient-to-r from-[#4a8fe7] to-[#6a7df0] px-4 py-2 text-center text-[13px] font-medium text-white">
-            Dashboard
-          </a>
-          <a href="#transactions" className="flex-1 rounded-full px-4 py-2 text-center text-[13px] hover:bg-slate-100">
-            Transactions
-          </a>
-          <form action={logout} className="flex-1">
-            <button className="w-full rounded-full px-4 py-2 text-[13px] hover:bg-slate-100">Log out</button>
-          </form>
-        </nav>
-      </aside>
-
-      <main id="top" className="min-w-0 flex-1 p-4 md:p-6">
+    // light tracker panel inside the dark portal (the portal supplies the sidebar)
+    <div className="rounded-2xl bg-[#eef2f6] p-4 text-slate-600 md:p-6">
         <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-[17px] font-medium text-slate-700">Dashboard</h1>
@@ -183,7 +156,6 @@ export default function Dashboard() {
             </section>
           </div>
         )}
-      </main>
     </div>
   );
 }
