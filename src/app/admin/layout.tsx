@@ -11,7 +11,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           ( Blog admin )
         </Link>
         <nav className="flex items-center gap-6">
-          <Link href="/admin/expenses" className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/60 hover:text-accent">
+          <Link href="/expenses" className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/60 hover:text-accent">
             Expenses
           </Link>
           <Link href="/blog" className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/60 hover:text-accent">
