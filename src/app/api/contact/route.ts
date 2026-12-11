@@ -1,12 +1,16 @@
+import { messagesDb } from "@/lib/messages";
+
 /**
- * POST /api/contact — emails a contact-form message to me via Resend.
+ * POST /api/contact — saves a contact-form message (shown in /admin/messages)
+ * and emails it to me via Resend. Succeeds if either one works.
  *
  * Needs two environment variables (Vercel → Project → Settings → Environment Variables):
  *   RESEND_API_KEY   your Resend API key (resend.com → API Keys)
  *   CONTACT_TO       where messages go (must be the email your Resend account is
  *                    registered with, until you verify your own domain there)
  * Optional: CONTACT_FROM (defaults to Resend's test sender "onboarding@resend.dev").
- * Without a key it answers 503 and the form falls back to the visitor's mail app.
+ * Saving needs DATABASE_URL (the blog's Neon database).
+ * With neither email nor a database it answers 503 and the form falls back to the visitor's mail app.
  */
 const LIMITS = { name: 100, email: 200, message: 5000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -14,7 +18,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO;
-  if (!key || !to) return Response.json({ error: "Email is not set up yet." }, { status: 503 });
+  const store = messagesDb();
+  if ((!key || !to) && !store) return Response.json({ error: "Email is not set up yet." }, { status: 503 });
 
   let data: Record<string, unknown>;
   try {
@@ -33,6 +38,15 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please check your name, email and message." }, { status: 400 });
   }
 
+  let saved = false;
+  try {
+    await store?.save({ name, email, body: message });
+    saved = !!store;
+  } catch (err) {
+    console.error("Saving message failed", err);
+  }
+  if (!key || !to) return Response.json({ ok: true }); // saved, email not set up
+
   // shortcut: no rate limiting — add one (e.g. Vercel Firewall rule on /api/contact) if spam shows up
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -47,7 +61,7 @@ export async function POST(request: Request) {
   });
   if (!res.ok) {
     console.error("Resend error", res.status, await res.text());
-    return Response.json({ error: "Couldn't send right now — please try again." }, { status: 502 });
+    if (!saved) return Response.json({ error: "Couldn't send right now — please try again." }, { status: 502 });
   }
   return Response.json({ ok: true });
 }

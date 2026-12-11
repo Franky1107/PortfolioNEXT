@@ -2,13 +2,17 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/blog/auth";
 import { db } from "@/lib/blog/data";
-import Editor from "../../Editor";
+import Editor from "../../../../Editor";
+import { PageHeader } from "../../../ui";
 
-export default function EditPost({ params }: PageProps<"/admin/edit/[id]">) {
+export default function EditPost({ params }: PageProps<"/admin/blog/edit/[id]">) {
   return (
-    <Suspense fallback={null}>
-      <Load params={params} />
-    </Suspense>
+    <>
+      <PageHeader title="Edit post" sub="Blog" />
+      <Suspense fallback={null}>
+        <Load params={params} />
+      </Suspense>
+    </>
   );
 }
 

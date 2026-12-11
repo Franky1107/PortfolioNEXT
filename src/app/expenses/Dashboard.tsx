@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { logout } from "@/app/admin/actions";
 import type { Expense } from "@/lib/expenses/fetch";
@@ -65,6 +66,7 @@ export default function Dashboard() {
         <p className="hidden rounded border border-slate-200 px-3 py-1 text-[13px] text-slate-700 md:block">
           {s ? `${inr(s.total)} this month` : "…"}
         </p>
+        <Link href="/admin" className="self-start text-[13px] text-slate-500 hover:text-[#2196f3]">← Admin portal</Link>
         <nav className="flex w-full gap-2 md:mt-6 md:flex-col md:gap-3">
           <a href="#top" className="flex-1 rounded-full bg-gradient-to-r from-[#4a8fe7] to-[#6a7df0] px-4 py-2 text-center text-[13px] font-medium text-white">
             Dashboard
