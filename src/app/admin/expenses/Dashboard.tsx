@@ -6,6 +6,8 @@ import { summarize } from "@/lib/expenses/summary";
 
 const POLL_MS = 30_000; // shortcut: polling, not push — Apps Script can't stream; 30 s is plenty for a personal log
 const inr = (n: number) => `₹${n.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
+// Pie slice colours; types past the 6th are grouped as "Other" (last colour).
+const COLORS = ["#f43f5e", "#38bdf8", "#facc15", "#34d399", "#a78bfa", "#fb923c", "#94a3b8"];
 const label = "font-mono text-[12px] uppercase tracking-[0.12em] text-white/60";
 
 export default function Dashboard() {
@@ -42,7 +44,17 @@ export default function Dashboard() {
 
   const s = rows ? summarize(rows, new Date()) : null;
   const maxDay = s ? Math.max(1, ...s.days.map((d) => d.total)) : 1;
-  const maxType = s ? Math.max(1, ...s.types.map((t) => t.total)) : 1;
+  const slices = s ? s.types.slice(0, 6) : [];
+  const rest = s ? s.types.slice(6).reduce((sum, t) => sum + t.total, 0) : 0;
+  if (rest > 0) slices.push({ type: "Other", total: Math.round(rest * 100) / 100 });
+  const maxType = Math.max(1, ...slices.map((t) => t.total));
+  const deg = (n: number) => (s && s.month ? (n / s.month) * 360 : 0);
+  const pie = slices
+    .map((t, i) => {
+      const from = deg(slices.slice(0, i).reduce((sum, x) => sum + x.total, 0));
+      return `${COLORS[i]} ${from}deg ${from + deg(t.total)}deg`;
+    })
+    .join(", ");
 
   return (
     <>
@@ -95,15 +107,33 @@ export default function Dashboard() {
             <div>
               <p className={label}>By type — {s.monthName}</p>
               {s.types.length === 0 && <p className="mt-4 text-white/50">Nothing this month yet.</p>}
+              {slices.length > 0 && (
+                <div
+                  className="relative mx-auto my-8 aspect-square w-full max-w-[240px] rounded-full"
+                  style={{ background: `conic-gradient(${pie})` }}
+                  role="img"
+                  aria-label={`Spending by type: ${slices.map((t) => `${t.type || "untyped"} ${inr(t.total)}`).join(", ")}`}
+                >
+                  <div className="absolute inset-[22%] flex flex-col items-center justify-center rounded-full bg-black">
+                    <span className={label}>Month</span>
+                    <span className="type-heavy text-[clamp(1.1rem,3vw,1.5rem)]">{inr(s.month)}</span>
+                  </div>
+                </div>
+              )}
               <ul className="mt-4 flex flex-col gap-3">
-                {s.types.map((t) => (
+                {slices.map((t, i) => (
                   <li key={t.type}>
                     <div className="flex justify-between text-[15px]">
-                      <span>{t.type || "—"}</span>
-                      <span className="font-mono">{inr(t.total)}</span>
+                      <span className="flex items-center gap-2">
+                        <span className="h-2.5 w-2.5 rounded-full" style={{ background: COLORS[i] }} aria-hidden />
+                        {t.type || "—"}
+                      </span>
+                      <span className="font-mono">
+                        {inr(t.total)} <span className="text-white/40">{Math.round((t.total / s.month) * 100)}%</span>
+                      </span>
                     </div>
                     <div className="mt-1 h-1.5 rounded-full bg-white/10">
-                      <div className="h-full rounded-full bg-accent" style={{ width: `${(t.total / maxType) * 100}%` }} />
+                      <div className="h-full rounded-full" style={{ width: `${(t.total / maxType) * 100}%`, background: COLORS[i] }} />
                     </div>
                   </li>
                 ))}
