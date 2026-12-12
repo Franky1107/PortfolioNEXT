@@ -54,7 +54,7 @@ export async function savePost(_: FormState, form: FormData): Promise<FormState>
   const saved = await repo.save({ slug, title, summary, body, published }, id);
   if (!saved) return { error: "That post no longer exists." };
   updateTag(POSTS_TAG); // the public blog shows the change right away
-  redirect(`/admin?saved=${saved.id}`);
+  redirect("/admin/blog");
 }
 
 export async function deletePost(form: FormData) {
@@ -62,5 +62,5 @@ export async function deletePost(form: FormData) {
   const id = Number(form.get("id"));
   if (id) await db()?.remove(id);
   updateTag(POSTS_TAG);
-  redirect("/admin");
+  redirect("/admin/blog");
 }

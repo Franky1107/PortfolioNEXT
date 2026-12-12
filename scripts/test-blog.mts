@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
 import { makeRepo, slugify } from "../src/lib/blog/repo.ts";
 import { makeToken, passwordOk, tokenOk } from "../src/lib/blog/session.ts";
+import { makeMessages } from "../src/lib/messages.ts";
 
 const pg = new PGlite();
 const repo = makeRepo(async (text, params) => (await pg.query(text, params as any[])).rows as Record<string, unknown>[]);
@@ -44,5 +45,16 @@ assert.equal(tokenOk(t, "other", 2_000), false, "wrong secret");
 assert.equal(tokenOk(t, "k", 1_000 + 8 * 86_400_000), false, "expired after 7 days");
 assert.equal(tokenOk(t.replace(/^\d+/, "9999999999999"), "k", 2_000), false, "tampered expiry");
 assert.equal(tokenOk(undefined, "k"), false);
+
+// contact messages: newest first, limit, count
+const msgs = makeMessages(async (text, params) => (await pg.query(text, params as any[])).rows as Record<string, unknown>[]);
+assert.equal(await msgs.count(), 0);
+await msgs.save({ name: "Asha", email: "a@x.com", body: "first" });
+await new Promise((r) => setTimeout(r, 5));
+await msgs.save({ name: "Ravi", email: "r@x.com", body: "second\nline" });
+assert.equal(await msgs.count(), 2);
+assert.deepEqual((await msgs.latest()).map((m) => m.name), ["Ravi", "Asha"]);
+assert.equal((await msgs.latest(1)).length, 1);
+assert.equal((await msgs.latest(1))[0].body, "second\nline");
 
 console.log("all blog checks passed");
