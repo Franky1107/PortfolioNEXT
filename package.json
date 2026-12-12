@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test:contact": "npx -y tsx scripts/test-contact.mts",
-    "test:blog": "npx -y tsx scripts/test-blog.mts"
+    "test:blog": "npx -y tsx scripts/test-blog.mts",
+    "test:expenses": "npx -y tsx scripts/test-expenses.mts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

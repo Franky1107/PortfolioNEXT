@@ -10,9 +10,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <Link href="/admin" className="font-mono text-[12px] uppercase tracking-[0.14em] text-accent">
           ( Blog admin )
         </Link>
-        <Link href="/blog" className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/60 hover:text-accent">
-          View blog ↗
-        </Link>
+        <nav className="flex items-center gap-6">
+          <Link href="/admin/expenses" className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/60 hover:text-accent">
+            Expenses
+          </Link>
+          <Link href="/blog" className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/60 hover:text-accent">
+            View blog ↗
+          </Link>
+        </nav>
       </header>
       {children}
     </div>
