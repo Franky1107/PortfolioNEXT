@@ -1,7 +1,6 @@
 import Thread from "@/components/thread/Thread";
 import Nav from "@/components/Nav";
 import Loader from "@/components/Loader";
-import CursorPrompt from "@/components/CursorPrompt";
 import Hero from "@/components/Hero";
 import FunnelSection from "@/components/FunnelSection";
 import ContactSection from "@/components/ContactSection";
@@ -25,9 +24,6 @@ export default function Home() {
     <main>
       {/* Loading screen — "Hello / Bonjour / Hola…", then the thread starts drawing */}
       <Loader />
-
-      {/* "Click to enable sound" cursor, until music is playing */}
-      <CursorPrompt />
 
       {/* Fixed header — outside <Thread> so it always sits above the thread */}
       <Nav />
