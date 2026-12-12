@@ -12,7 +12,7 @@ const icon = (d: string) => (
 
 const ITEMS = [
   { label: "Overview", href: "/admin", icon: icon("M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z") },
-  { label: "Expenses", href: "/expenses", icon: icon("M12 3v18M17 6.5c0-1.4-2.2-2.5-5-2.5s-5 1.1-5 2.5S9.2 9 12 9.5s5 1.6 5 3-2.2 2.5-5 2.5-5-1.1-5-2.5") },
+  { label: "Expenses", href: "/admin/expenses", icon: icon("M12 3v18M17 6.5c0-1.4-2.2-2.5-5-2.5s-5 1.1-5 2.5S9.2 9 12 9.5s5 1.6 5 3-2.2 2.5-5 2.5-5-1.1-5-2.5") },
   { label: "Blog", href: "/admin/blog", icon: icon("M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") },
   { label: "Messages", href: "/admin/messages", icon: icon("M4 5h16v11H8l-4 4z") },
 ];
